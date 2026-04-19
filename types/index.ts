@@ -1,3 +1,15 @@
+export type AtsResult = {
+  score: number;
+  pros: string[];
+  cons: string[];
+  keywords: {
+    matched: string[];
+    missing: string[];
+  };
+  suggestions: string[];
+  error?: string;
+};
+
 export type ApplicationStatus = "TO_APPLY" | "APPLIED" | "IN_PROGRESS" | "REJECTED" | "SELECTED";
 
 export const APPLICATION_STATUSES: ApplicationStatus[] = [
@@ -14,6 +26,23 @@ export const STATUS_LABELS: Record<ApplicationStatus, string> = {
   IN_PROGRESS: "In Progress",
   REJECTED: "Rejected",
   SELECTED: "Selected",
+};
+
+export type ApplicationRow = {
+  id: string;
+  companyName: string;
+  jobRole: string;
+  jobDescription: string | null;
+  status: ApplicationStatus;
+  resumeId: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export type ResumeSummary = {
+  id: string;
+  companyName: string;
+  jobRole: string;
 };
 
 export type RecentResume = {

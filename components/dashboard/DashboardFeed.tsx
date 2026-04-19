@@ -3,7 +3,7 @@ import { FileText, Briefcase, ArrowRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { getDashboardData } from "@/lib/actions/dashboard.actions";
-import { STATUS_LABELS, STATUS_COLORS } from "@/types/types";
+import { STATUS_LABELS, STATUS_COLORS } from "@/types";
 import { formatDate } from "@/lib/utils";
 
 export default async function DashboardFeed() {

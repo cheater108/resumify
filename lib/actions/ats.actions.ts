@@ -1,6 +1,7 @@
 "use server";
 
-import { checkAtsScore, type AtsResult } from "@/lib/ai/atsChecker";
+import { checkAtsScore } from "@/lib/ai/atsChecker";
+import type { AtsResult } from "@/types";
 
 type AtsActionState = { result: AtsResult | null; error: string | null };
 

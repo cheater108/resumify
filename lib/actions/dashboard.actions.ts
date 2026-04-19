@@ -2,7 +2,7 @@
 
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import type { DashboardData, RecentResume, RecentApplication } from "@/types/types";
+import type { DashboardData, RecentResume, RecentApplication } from "@/types";
 
 export async function getDashboardData(): Promise<DashboardData> {
   const session = await auth();

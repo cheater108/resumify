@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { AtsResult } from "@/lib/ai/atsChecker";
+import type { AtsResult } from "@/types";
 
 export type StoredResumeInput =
   | { type: "text"; content: string }

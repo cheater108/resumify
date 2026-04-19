@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import ApplicationForm from "@/components/dashboard/application/ApplicationForm";
 import ApplicationCard from "@/components/dashboard/application/ApplicationCard";
-import { type ApplicationRow } from "@/lib/actions/application.actions";
+import type { ApplicationRow } from "@/types";
 import { useRouter } from "next/navigation";
 
 export default function ApplicationList({ applications }: { applications: ApplicationRow[] }) {

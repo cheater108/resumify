@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CheckCircle2, XCircle, Lightbulb, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import type { AtsResult } from "@/lib/ai/atsChecker";
+import type { AtsResult } from "@/types";
 
 function scoreColor(score: number) {
   if (score >= 75) return "text-green-600";

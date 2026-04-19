@@ -2,18 +2,7 @@
 
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import type { ApplicationStatus } from "@/types/types";
-
-export type ApplicationRow = {
-  id: string;
-  companyName: string;
-  jobRole: string;
-  jobDescription: string | null;
-  status: ApplicationStatus;
-  resumeId: string | null;
-  createdAt: Date;
-  updatedAt: Date;
-};
+import type { ApplicationStatus, ApplicationRow } from "@/types";
 
 export async function getApplications(): Promise<ApplicationRow[]> {
   const session = await auth();

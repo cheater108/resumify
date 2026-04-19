@@ -22,9 +22,10 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import ApplicationForm from "@/components/dashboard/application/ApplicationForm";
-import { deleteApplication, type ApplicationRow } from "@/lib/actions/application.actions";
+import { deleteApplication } from "@/lib/actions/application.actions";
+import type { ApplicationRow } from "@/types";
 import { useToast } from "@/hooks/useToast";
-import { STATUS_LABELS, STATUS_COLORS } from "@/types/types";
+import { STATUS_LABELS, STATUS_COLORS } from "@/types";
 import { useRouter } from "next/navigation";
 
 export default function ApplicationCard({ app }: { app: ApplicationRow }) {

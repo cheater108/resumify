@@ -1,6 +1,7 @@
 import { generateText, tool } from "ai";
 import { z } from "zod";
 import { model } from "@/lib/ai";
+import type { AtsResult } from "@/types";
 
 const AtsResultSchema = z.object({
   score: z.number().min(0).max(100).describe("Overall ATS compatibility score out of 100"),
@@ -13,8 +14,6 @@ const AtsResultSchema = z.object({
   suggestions: z.array(z.string()).describe("Actionable improvements to boost the ATS score"),
   error: z.string().optional().describe("Error message if analysis could not be completed"),
 });
-
-export type AtsResult = z.infer<typeof AtsResultSchema>;
 
 type ResumeInput =
   | { type: "text"; content: string }

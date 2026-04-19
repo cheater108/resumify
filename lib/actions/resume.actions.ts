@@ -3,6 +3,7 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { buildResume, type ResumeBuilderResult } from "@/lib/ai/resumeBuilder";
+import type { ResumeSummary } from "@/types";
 
 type ResumeActionState = { result: ResumeBuilderResult | null; error: string | null };
 
@@ -72,8 +73,6 @@ export async function saveResume(
 
   return { success: true, id: saved.id };
 }
-
-export type ResumeSummary = { id: string; companyName: string; jobRole: string };
 
 export async function getSavedResumes(): Promise<ResumeSummary[]> {
   const session = await auth();

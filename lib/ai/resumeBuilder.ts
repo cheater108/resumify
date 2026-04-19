@@ -1,7 +1,7 @@
 import { generateText, tool } from "ai";
 import { z } from "zod";
 import { model } from "@/lib/ai";
-import type { AtsResult } from "@/lib/ai/atsChecker";
+import type { AtsResult } from "@/types";
 
 // ─── Input Types ────────────────────────────────────────────────────────────
 

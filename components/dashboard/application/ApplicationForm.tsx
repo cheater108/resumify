@@ -13,10 +13,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { createApplication, updateApplication, type ApplicationRow } from "@/lib/actions/application.actions";
-import { getSavedResumes, type ResumeSummary } from "@/lib/actions/resume.actions";
+import { createApplication, updateApplication } from "@/lib/actions/application.actions";
+import { getSavedResumes } from "@/lib/actions/resume.actions";
+import type { ApplicationRow, ResumeSummary } from "@/types";
 import { useToast } from "@/hooks/useToast";
-import { APPLICATION_STATUSES, STATUS_LABELS, type ApplicationStatus } from "@/types/types";
+import { APPLICATION_STATUSES, STATUS_LABELS, type ApplicationStatus } from "@/types";
 
 type Props = {
   application?: ApplicationRow;
