@@ -16,6 +16,26 @@ export const STATUS_LABELS: Record<ApplicationStatus, string> = {
   SELECTED: "Selected",
 };
 
+export type RecentResume = {
+  id: string;
+  companyName: string;
+  jobRole: string;
+  createdAt: Date;
+};
+
+export type RecentApplication = {
+  id: string;
+  companyName: string;
+  jobRole: string;
+  status: ApplicationStatus;
+  updatedAt: Date;
+};
+
+export type DashboardData = {
+  resumes: RecentResume[];
+  applications: RecentApplication[];
+};
+
 export const STATUS_COLORS: Record<ApplicationStatus, string> = {
   TO_APPLY: "bg-muted text-muted-foreground",
   APPLIED: "bg-blue-100 text-blue-700 border-blue-200",

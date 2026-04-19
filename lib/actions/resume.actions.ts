@@ -72,3 +72,16 @@ export async function saveResume(
 
   return { success: true, id: saved.id };
 }
+
+export type ResumeSummary = { id: string; companyName: string; jobRole: string };
+
+export async function getSavedResumes(): Promise<ResumeSummary[]> {
+  const session = await auth();
+  if (!session?.user?.id) return [];
+
+  return prisma.resume.findMany({
+    where: { userId: session.user.id },
+    select: { id: true, companyName: true, jobRole: true },
+    orderBy: { createdAt: "desc" },
+  });
+}

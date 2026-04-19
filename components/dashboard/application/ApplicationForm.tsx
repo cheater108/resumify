@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { createApplication, updateApplication, type ApplicationRow } from "@/lib/actions/application.actions";
+import { getSavedResumes, type ResumeSummary } from "@/lib/actions/resume.actions";
 import { useToast } from "@/hooks/useToast";
 import { APPLICATION_STATUSES, STATUS_LABELS, type ApplicationStatus } from "@/types/types";
 
@@ -30,6 +31,12 @@ export default function ApplicationForm({ application, onDone }: Props) {
   const [jobRole, setJobRole] = useState(application?.jobRole ?? "");
   const [jobDescription, setJobDescription] = useState(application?.jobDescription ?? "");
   const [status, setStatus] = useState<ApplicationStatus>(application?.status ?? "TO_APPLY");
+  const [resumeId, setResumeId] = useState<string>(application?.resumeId ?? "");
+  const [resumes, setResumes] = useState<ResumeSummary[]>([]);
+
+  useEffect(() => {
+    getSavedResumes().then(setResumes);
+  }, []);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -38,8 +45,8 @@ export default function ApplicationForm({ application, onDone }: Props) {
 
     startTransition(async () => {
       const res = application
-        ? await updateApplication(application.id, { companyName, jobRole, jobDescription, status })
-        : await createApplication({ companyName, jobRole, jobDescription, status });
+        ? await updateApplication(application.id, { companyName, jobRole, jobDescription, status, resumeId: resumeId || null })
+        : await createApplication({ companyName, jobRole, jobDescription, status, resumeId: resumeId || undefined });
 
       if (res.success) {
         toast.success(application ? "Application updated." : "Application added.");
@@ -75,18 +82,37 @@ export default function ApplicationForm({ application, onDone }: Props) {
         </div>
       </div>
 
-      <div className="space-y-1.5">
-        <Label htmlFor="status">Status</Label>
-        <Select value={status} onValueChange={(v) => setStatus(v as ApplicationStatus)} disabled={pending}>
-          <SelectTrigger id="status">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {APPLICATION_STATUSES.map((s) => (
-              <SelectItem key={s} value={s}>{STATUS_LABELS[s]}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <div className="flex gap-4">
+        <div className="space-y-1.5 shrink-0">
+          <Label htmlFor="status">Status</Label>
+          <Select value={status} onValueChange={(v) => setStatus(v as ApplicationStatus)} disabled={pending}>
+            <SelectTrigger id="status">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {APPLICATION_STATUSES.map((s) => (
+                <SelectItem key={s} value={s}>{STATUS_LABELS[s]}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-1.5 flex-1 min-w-0">
+          <Label htmlFor="resumeId">Linked Resume <span className="text-muted-foreground">(optional)</span></Label>
+          <Select value={resumeId || "none"} onValueChange={(v) => setResumeId(v === "none" ? "" : v)} disabled={pending || resumes.length === 0}>
+            <SelectTrigger className="w-full" id="resumeId">
+              <SelectValue placeholder={resumes.length === 0 ? "No saved resumes" : "None"} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="none">None</SelectItem>
+              {resumes.map((r) => (
+                <SelectItem key={r.id} value={r.id}>
+                  {r.jobRole} @ {r.companyName}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       <div className="space-y-1.5">
