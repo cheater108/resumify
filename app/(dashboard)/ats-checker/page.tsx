@@ -1,6 +1,7 @@
 import AtsCheckerForm from "@/components/dashboard/ats/AtsCheckerForm";
 
 export const metadata = { title: "ATS Checker – Resumify" };
+export const maxDuration = 60;
 
 export default function AtsCheckerPage() {
   return (

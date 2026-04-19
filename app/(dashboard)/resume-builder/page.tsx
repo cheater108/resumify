@@ -1,6 +1,7 @@
 import ResumeBuilderForm from "@/components/dashboard/resume/ResumeBuilderForm";
 
 export const metadata = { title: "Resume Builder – Resumify" };
+export const maxDuration = 60;
 
 export default function ResumeBuilderPage() {
   return (
