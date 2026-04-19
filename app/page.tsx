@@ -62,8 +62,8 @@ export default async function Home() {
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="gap-2">
-            <Link href="#how-it-works">
-              See how it works <ChevronRight className="size-4" />
+            <Link href="#features">
+              See features <ChevronRight className="size-4" />
             </Link>
           </Button>
         </div>
