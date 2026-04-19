@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { registerUser, googleSignIn } from "@/lib/actions/auth.actions";
@@ -9,11 +9,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import GoogleIcon from "@/components/auth/GoogleIcon";
+import { useToast } from "@/hooks/useToast";
 
 export default function RegisterForm() {
   const [state, action, pending] = useActionState(registerUser, null);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const toast = useToast();
+
+  useEffect(() => {
+    if (state?.error) toast.error(state.error);
+  }, [state]);
 
   return (
     <div className="space-y-4">
@@ -102,10 +108,6 @@ export default function RegisterForm() {
             </button>
           </div>
         </div>
-
-        {state?.error && (
-          <p className="text-sm text-destructive">{state.error}</p>
-        )}
 
         <Button className="w-full" type="submit" disabled={pending}>
           {pending ? "Creating account…" : "Create Account"}
