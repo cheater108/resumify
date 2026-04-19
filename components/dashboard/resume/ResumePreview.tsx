@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, ExternalLink, CheckCircle2, Wand2, Cloud, Loader2, FileCode2, FileText } from "lucide-react";
+import { Download, ExternalLink, CheckCircle2, Wand2, Cloud, Loader2, FileCode2, FileText, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -32,6 +32,13 @@ export default function ResumePreview({ result }: { result: ResumeBuilderResult 
   const [saved, setSaved] = useState(false);
 
   const [pdfBlobUrl, setPdfBlobUrl] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  async function copyLatex() {
+    await navigator.clipboard.writeText(result.resumeContent);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
 
   function downloadPdf() {
     if (!pdfBlobUrl) return;
@@ -157,8 +164,11 @@ export default function ResumePreview({ result }: { result: ResumeBuilderResult 
 
         <TabsContent value="latex">
           <div className="space-y-1.5">
-            <div className="flex justify-end">
+            <div className="flex items-center justify-between">
               <Badge variant="secondary" className="text-xs">resume.tex</Badge>
+              <Button size="sm" variant="ghost" onClick={copyLatex} className="gap-1.5 h-7 text-xs">
+                {copied ? <><Check className="size-3.5" />Copied!</> : <><Copy className="size-3.5" />Copy</>}
+              </Button>
             </div>
             <pre className="h-120 overflow-y-auto rounded-xl border bg-muted/40 p-4 text-xs font-mono leading-relaxed whitespace-pre-wrap break-words">
               {result.resumeContent}
