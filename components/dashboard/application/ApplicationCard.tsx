@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Pencil, Trash2, Building2, FileText } from "lucide-react";
+import { Pencil, Trash2, Building2, FileText, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -22,6 +22,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import ApplicationForm from "@/components/dashboard/application/ApplicationForm";
+import ResumeViewerModal from "@/components/ResumeViewerModal";
 import { deleteApplication } from "@/lib/actions/application.actions";
 import type { ApplicationRow } from "@/types";
 import { useToast } from "@/hooks/useToast";
@@ -36,6 +37,7 @@ export default function ApplicationCard({ app }: { app: ApplicationRow }) {
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [jdOpen, setJdOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   function handleDone() {
     setEditOpen(false);
@@ -74,6 +76,11 @@ export default function ApplicationCard({ app }: { app: ApplicationRow }) {
         </div>
 
         <div className="flex shrink-0 gap-1.5">
+          {app.resumeId && (
+            <Button size="icon" variant="ghost" className="size-8" onClick={() => setResumeOpen(true)}>
+              <Eye className="size-3.5" />
+            </Button>
+          )}
           {app.jobDescription && (
             <Button size="icon" variant="ghost" className="size-8" onClick={() => setJdOpen(true)}>
               <FileText className="size-3.5" />
@@ -116,6 +123,18 @@ export default function ApplicationCard({ app }: { app: ApplicationRow }) {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Linked resume viewer */}
+      {app.resumeId && (
+        <ResumeViewerModal
+          resumeId={app.resumeId}
+          open={resumeOpen}
+          onOpenChange={setResumeOpen}
+          title={`${app.jobRole} — Resume`}
+          description={app.companyName}
+          fileName={`${app.jobRole} - ${app.companyName}`}
+        />
+      )}
 
       {/* Delete confirm */}
       <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>

@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { getDashboardData } from "@/lib/actions/dashboard.actions";
 import { STATUS_LABELS, STATUS_COLORS } from "@/types";
 import { formatDate } from "@/lib/utils";
+import DashboardResumeCard from "@/components/dashboard/DashboardResumeCard";
 
 export default async function DashboardFeed() {
   const { resumes, applications } = await getDashboardData();
@@ -54,13 +55,7 @@ export default async function DashboardFeed() {
         ) : (
           <div className="space-y-2">
             {resumes.map((r) => (
-              <div key={r.id} className="flex items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium truncate">{r.jobRole}</p>
-                  <p className="text-xs text-muted-foreground truncate">{r.companyName} · {formatDate(r.createdAt)}</p>
-                </div>
-                <FileText className="size-4 shrink-0 text-muted-foreground" />
-              </div>
+              <DashboardResumeCard key={r.id} resume={r} />
             ))}
             <Button asChild variant="ghost" size="sm" className="w-full gap-1.5 text-xs text-muted-foreground">
               <Link href="/resume-builder">Go to Resume Builder <ArrowRight className="size-3" /></Link>

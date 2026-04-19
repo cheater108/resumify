@@ -74,6 +74,19 @@ export async function saveResume(
   return { success: true, id: saved.id };
 }
 
+export async function getResumeContent(id: string): Promise<{ content: string } | null> {
+  const session = await auth();
+  if (!session?.user?.id) return null;
+
+  const resume = await prisma.resume.findUnique({
+    where: { id },
+    select: { content: true, userId: true },
+  });
+
+  if (!resume || resume.userId !== session.user.id) return null;
+  return { content: resume.content };
+}
+
 export async function getSavedResumes(): Promise<ResumeSummary[]> {
   const session = await auth();
   if (!session?.user?.id) return [];
