@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Download, ExternalLink, CheckCircle2, Wand2, Cloud, Loader2 } from "lucide-react";
+import { Download, ExternalLink, CheckCircle2, Wand2, Cloud, Loader2, FileCode2, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   Dialog,
   DialogContent,
@@ -18,6 +19,7 @@ import { saveResume } from "@/lib/actions/resume.actions";
 import { useAtsStore } from "@/store/useAtsStore";
 import { useToast } from "@/hooks/useToast";
 import type { ResumeBuilderResult } from "@/lib/ai/resumeBuilder";
+import PdfPreview from "@/components/PdfPreview";
 
 export default function ResumePreview({ result }: { result: ResumeBuilderResult }) {
   const { jobDescription } = useAtsStore();
@@ -28,6 +30,16 @@ export default function ResumePreview({ result }: { result: ResumeBuilderResult 
   const [jobRole, setJobRole] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+
+  const [pdfBlobUrl, setPdfBlobUrl] = useState<string | null>(null);
+
+  function downloadPdf() {
+    if (!pdfBlobUrl) return;
+    const a = document.createElement("a");
+    a.href = pdfBlobUrl;
+    a.download = `${jobRole.trim() || "resume"}.pdf`;
+    a.click();
+  }
 
   function downloadTex() {
     const blob = new Blob([result.resumeContent], { type: "application/x-tex" });
@@ -108,22 +120,52 @@ export default function ResumePreview({ result }: { result: ResumeBuilderResult 
           <Download className="size-4" />
           Download .tex
         </Button>
+        {pdfBlobUrl && (
+          <Button variant="outline" onClick={downloadPdf} className="gap-2">
+            <Download className="size-4" />
+            Download PDF
+          </Button>
+        )}
         <Button variant="outline" onClick={openInOverleaf} className="gap-2">
           <ExternalLink className="size-4" />
           Open in Overleaf
         </Button>
       </div>
 
-      {/* LaTeX Preview */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-medium">LaTeX Source</span>
-          <Badge variant="secondary" className="text-xs">resume.tex</Badge>
+      {/* Preview Tabs */}
+      <Tabs defaultValue="pdf">
+        <div className="flex items-center justify-between mb-2">
+          <TabsList>
+            <TabsTrigger value="pdf" className="gap-1.5">
+              <FileText className="size-3.5" />
+              PDF Preview
+            </TabsTrigger>
+            <TabsTrigger value="latex" className="gap-1.5">
+              <FileCode2 className="size-3.5" />
+              LaTeX Source
+            </TabsTrigger>
+          </TabsList>
         </div>
-        <pre className="h-[480px] overflow-y-auto rounded-xl border bg-muted/40 p-4 text-xs font-mono leading-relaxed whitespace-pre-wrap break-words">
-          {result.resumeContent}
-        </pre>
-      </div>
+
+        <TabsContent value="pdf">
+          <PdfPreview
+            latexSource={result.resumeContent}
+            className="h-120"
+            onReady={(url) => setPdfBlobUrl(url)}
+          />
+        </TabsContent>
+
+        <TabsContent value="latex">
+          <div className="space-y-1.5">
+            <div className="flex justify-end">
+              <Badge variant="secondary" className="text-xs">resume.tex</Badge>
+            </div>
+            <pre className="h-120 overflow-y-auto rounded-xl border bg-muted/40 p-4 text-xs font-mono leading-relaxed whitespace-pre-wrap break-words">
+              {result.resumeContent}
+            </pre>
+          </div>
+        </TabsContent>
+      </Tabs>
 
       {/* Save Modal */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
