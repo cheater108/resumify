@@ -127,6 +127,8 @@ Rules:
 5. Section order: Summary (if provided) → Skills → Experience → Projects → Education
 6. Omit the Summary section entirely if the candidate has no summary
 7. Output the complete compilable LaTeX source — nothing else
+8. The template uses custom commands like \resumeItem{...} and \resumeSubheading{...}{...}{...}{...}. These are defined with parameters #1, #2, #3, #4 — copy these definitions EXACTLY as written. Never write \#1 — that prints a literal hash. Always use #1, #2, #3, #4 unescaped inside \newcommand definitions.
+9. Escape ALL LaTeX special characters in plain text content: use \& for ampersand, \% for percent, \$ for dollar sign (outside math mode), \_ for underscore, \# for literal hash, \{ and \} for braces in text. For example "Research \& Development" not "Research & Development".
 
 Use this exact template:
 
